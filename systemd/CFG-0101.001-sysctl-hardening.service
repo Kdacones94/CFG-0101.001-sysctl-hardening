@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0101.001 Idempotently applies and verifies baseline kernel network and memory sysctl parameters.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0101.001
+EnvironmentFile=-/etc/default/CFG-0101.001-sysctl-hardening
+ExecStart=/usr/local/sbin/CFG-0101.001-sysctl-hardening.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/sysctl.d /proc/sys /var/log/CFG-0101.001 /var/lib/CFG-0101.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

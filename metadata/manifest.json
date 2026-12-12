@@ -1,0 +1,21 @@
+{
+  "id": "CFG-0101.001",
+  "name": "sysctl-hardening",
+  "submodule_dir": "submodules/CFG-0101.001-sysctl-hardening",
+  "repository": "https://github.com/Kdacones94/CFG-0101.001-sysctl-hardening.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Kernel & Hardware",
+  "action": "Configure",
+  "subsystem": "01",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "procps",
+    "sed",
+    "coreutils",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}
