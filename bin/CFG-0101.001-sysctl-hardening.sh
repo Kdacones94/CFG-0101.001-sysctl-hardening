@@ -7,12 +7,13 @@
 # Description: Idempotently applies and verifies baseline kernel network and memory sysctl parameters.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0101.001"
 readonly ENV_FILE="/etc/default/CFG-0101.001-sysctl-hardening"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(procps sed coreutils systemd)
 
 # --- Global Variables ---
